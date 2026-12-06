@@ -45,14 +45,36 @@ the code arrives in Mailpit at http://127.0.0.1:54324.
 - Stale bundle: run `npx expo start --clear`.
 - The app can't reach the API: check `EXPO_PUBLIC_API_BASE_URL` and that the backend is running, then restart Metro.
 
-## Builds
+## Builds and store release
 
-EAS profiles are `development`, `preview` (staging) and `production` (see `eas.json`). Signing keys and push keys
-live in EAS credentials, and `SENTRY_AUTH_TOKEN` is a secret EAS variable.
+EAS builds every variant from `app.config.ts`. `EXPO_PUBLIC_APP_ENV` picks the name, app id and deep-link scheme, so all three can be installed side by side.
 
+| Profile | Use | Output | App id |
+|---|---|---|---|
+| `development` | Dev client | APK | `bd.rider.driver.dev` |
+| `preview` | QA builds, installed directly | APK / internal iOS | `bd.rider.driver.staging` |
+| `production` | Play Store / App Store | AAB / IPA, build number auto-incremented | `bd.rider.driver` |
+
+**One-time setup**
+1. Run `npx eas-cli@latest login`, then `npx eas-cli@latest init`. Put the project id in the EAS variable `EAS_PROJECT_ID`, and set `EXPO_OWNER` if the project belongs to an organisation.
+2. Set the EAS environment variables (`development`, `preview` and `production`):
+   - all `EXPO_PUBLIC_*` values
+   - `SENTRY_*`
+   - `APPLE_TEAM_ID`
+   - `GOOGLE_SERVICES_JSON`, a **file** variable holding `google-services.json` from Firebase. Without it, Android push doesn't work.
+3. Signing: run `npx eas-cli@latest credentials`. EAS creates and stores the Android keystore and the iOS certificates and profiles. Upload the FCM V1 service-account key and the APNs key there too.
+4. Create the store listings: a Play Console app for `bd.rider.driver`, and an App Store Connect app with the same bundle id.
+   - **Play Store:** upload the first AAB by hand in Play Console. Google requires that before `eas submit` can upload. Then add the Play service-account key in `eas credentials`.
+   - **App Store:** add `"ios": { "ascAppId": "<App Store Connect app id>", "appleTeamId": "<team>" }` to `submit.production` in `eas.json`, or let `eas submit` ask the first time.
+
+**Release**
 ```bash
-npx eas-cli@latest build --profile development --platform android
+npm run build:prod:android     # or build:prod:ios / build:prod
+npm run submit:android         # latest build → Play internal testing track
+npm run submit:ios             # latest build → TestFlight
 ```
+
+JavaScript-only fixes can ship without a store release, as an over-the-air update: `npx eas-cli@latest update --channel production`. Updates reach only builds with the same app `version` (`runtimeVersion: appVersion`), so bump `version` in `app.config.ts` whenever native code changes.
 
 ## Checks
 

@@ -31,11 +31,18 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   const variant = VARIANTS[env];
   const bundleId = BASE.bundleId + variant.idSuffix;
   const easProjectId = process.env.EAS_PROJECT_ID;
+  // Store publishing (all optional locally, set as EAS environment variables for store builds):
+  // EXPO_OWNER: Expo account or organisation that owns the project; APPLE_TEAM_ID: Apple Developer team;
+  // GOOGLE_SERVICES_JSON: EAS *file* variable holding google-services.json (Firebase), needed for Android push (FCM v1).
+  const owner = process.env.EXPO_OWNER;
+  const appleTeamId = process.env.APPLE_TEAM_ID;
+  const googleServicesFile = process.env.GOOGLE_SERVICES_JSON;
 
   return {
     ...config,
     name: BASE.name + variant.nameSuffix,
     slug: BASE.slug,
+    ...(owner ? { owner } : {}),
     version: '0.1.0',
     orientation: 'portrait',
     icon: './assets/images/icon.png',
@@ -45,6 +52,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     updates: easProjectId ? { url: `https://u.expo.dev/${easProjectId}` } : undefined,
     ios: {
       bundleIdentifier: bundleId,
+      ...(appleTeamId ? { appleTeamId } : {}),
       supportsTablet: false,
       icon: './assets/expo.icon',
       infoPlist: {
@@ -55,6 +63,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     android: {
       package: bundleId,
+      ...(googleServicesFile ? { googleServicesFile } : {}),
       adaptiveIcon: {
         backgroundColor: '#0B3B2E',
         foregroundImage: './assets/images/android-icon-foreground.png',

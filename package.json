@@ -13,7 +13,16 @@
     "check:env": "node scripts/check-public-env.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check": "npm run typecheck && npm run lint && npm run check:env && npm run check:i18n && npm test -- --ci",
-    "doctor": "expo-doctor"
+    "doctor": "expo-doctor",
+    "build:dev": "eas build --profile development",
+    "build:qa": "eas build --profile preview",
+    "build:qa:android": "eas build --profile preview --platform android",
+    "build:qa:ios": "eas build --profile preview --platform ios",
+    "build:prod": "eas build --profile production",
+    "build:prod:android": "eas build --profile production --platform android",
+    "build:prod:ios": "eas build --profile production --platform ios",
+    "submit:android": "eas submit --profile production --platform android --latest",
+    "submit:ios": "eas submit --profile production --platform ios --latest"
   },
   "dependencies": {
     "@expo-google-fonts/hind-siliguri": "^0.4.1",
