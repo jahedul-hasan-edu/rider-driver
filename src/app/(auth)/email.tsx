@@ -14,7 +14,7 @@ import { Button, Card, Chip, Divider, HeroHeader, Icon, Row, Screen, StepIndicat
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Email sign-in: a 6-digit code is emailed and verified on the next screen. Always available, so the app works
-// without an SMS gateway; phone sign-in is offered alongside when it is switched on.
+// without WhatsApp set up; phone sign-in is offered alongside when it is switched on.
 export default function EmailScreen() {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');

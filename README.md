@@ -23,7 +23,7 @@ cp .env.example .env.local     # or: npx eas-cli@latest env:pull --environment d
 | `EXPO_PUBLIC_API_BASE_URL` | `http://10.0.2.2:3000/api/v1` (emulator to local backend), or the hosted URL |
 | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The same project the backend uses. For the local stack, run `pnpm exec supabase status` in `rider-admin` |
 | `EXPO_PUBLIC_MAP_STYLE_URL` | Defaults to OpenFreeMap |
-| `EXPO_PUBLIC_PHONE_SIGN_IN` | `true` only once an SMS gateway is set up. Email codes always work |
+| `EXPO_PUBLIC_PHONE_SIGN_IN` | `true` to offer phone sign-in. Codes arrive on WhatsApp; locally they are printed in the backend log. Email codes always work |
 | `EXPO_PUBLIC_APP_ENV` | `development`, `staging` or `production` |
 
 Never put a secret behind an `EXPO_PUBLIC_` name; `npm run check` blocks it. Restart Metro after changing any value.

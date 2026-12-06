@@ -106,7 +106,7 @@ export default function Welcome() {
         variant="accent"
         onPress={() => {
           recordConsent();
-          // Email codes always work; phone sign-in only when an SMS gateway is set up.
+          // Email codes always work; phone sign-in only when it is switched on (codes arrive on WhatsApp).
           router.push(env().EXPO_PUBLIC_PHONE_SIGN_IN ? '/phone' : '/email');
         }}
       />

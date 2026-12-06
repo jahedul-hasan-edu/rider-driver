@@ -13,7 +13,7 @@ export const publicEnvSchema = z.object({
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
   EXPO_PUBLIC_MAP_STYLE_URL: url,
   EXPO_PUBLIC_SENTRY_DSN: z.union([url, z.literal('')]).default(''),
-  /** Offers sign-in by SMS code. Off until an SMS gateway is set up in Supabase; email codes always work. */
+  /** Offers sign-in by phone code (delivered on WhatsApp by the backend hook); email codes always work. */
   EXPO_PUBLIC_PHONE_SIGN_IN: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
   /** Shows "Continue with Google" once the Google provider is configured in Supabase (decision D3). */
   EXPO_PUBLIC_GOOGLE_SIGN_IN: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),

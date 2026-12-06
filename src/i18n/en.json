@@ -123,7 +123,7 @@
       "rateLimited": "Too many attempts. Try again in {{seconds}} seconds.",
       "smsDown": "We couldn't send the code. Please try again in a moment.",
       "signupClosed": "Sign-up with this number isn't open yet. Please try again later.",
-      "wrongCode": "That code isn't right. Check the SMS and try again.",
+      "wrongCode": "That code isn't right. Check the message and try again.",
       "codeExpired": "This code has expired. Ask for a new one.",
       "wrongPassword": "Email or password is wrong.",
       "cancelled": "Sign-in was cancelled.",

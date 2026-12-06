@@ -8,8 +8,8 @@ import { forgetPushToken, storedPushToken } from '@/features/push/push';
 import { prefs } from '@/lib/storage';
 import { supabase } from '@/lib/supabase';
 
-// Sign-in (docs/spec/03-screens.md §7.2–7.3): a 6-digit one-time code sent by email (always available) or by SMS
-// (when phone sign-in is switched on — it needs an SMS gateway), Google as an option, and an email/password form in
+// Sign-in (docs/spec/03-screens.md §7.2–7.3): a 6-digit one-time code sent by email (always available) or by phone (delivered on WhatsApp)
+// (when phone sign-in is switched on — codes arrive on WhatsApp), Google as an option, and an email/password form in
 // development builds only.
 
 /** What went wrong, as one of a few things the passenger can act on. */
@@ -54,7 +54,7 @@ function toFailure(error: AuthError): AuthFailure {
   return new AuthFailure('unknown');
 }
 
-/** Sends a 6-digit code by SMS. `e164` is `+8801…`. */
+/** Sends a 6-digit code to the phone (Supabase calls the rider-admin hook, which sends it on WhatsApp). `e164` is `+8801…`. */
 export async function sendCode(e164: string): Promise<void> {
   const { error } = await supabase().auth.signInWithOtp({ phone: e164, options: { channel: 'sms', shouldCreateUser: true } });
   if (error) throw toFailure(error);
