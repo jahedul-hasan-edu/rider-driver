@@ -26,11 +26,10 @@ const CHANNELS: Record<PushCategory, Notifications.NotificationChannelInput> = {
   offers: {
     name: 'Ride offers',
     importance: AndroidImportance.MAX,
-    sound: 'default',
     vibrationPattern: [0, 400, 200, 400, 200, 400],
     bypassDnd: true,
   },
-  trip: { name: 'Trip updates', importance: AndroidImportance.HIGH, sound: 'default', vibrationPattern: [0, 250, 150, 250] },
+  trip: { name: 'Trip updates', importance: AndroidImportance.HIGH, vibrationPattern: [0, 250, 150, 250] },
   account: { name: 'Account', importance: AndroidImportance.HIGH },
   money: { name: 'Money', importance: AndroidImportance.DEFAULT },
   support: { name: 'Support', importance: AndroidImportance.DEFAULT },
